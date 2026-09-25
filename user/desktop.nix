@@ -383,6 +383,8 @@ in
       "application/zip" = file-roller;
       "image/jpeg" = pair "org.nomacs.ImageLounge" nomacs;
       "image/png" = pair "org.nomacs.ImageLounge" nomacs;
+      "image/svg+xml" = config.programs.librewolf.finalPackage;
+      "image/webp" = pair "org.nomacs.ImageLounge" nomacs;
       "text/plain" = pair "org.xfce.mousepad" mousepad;
       "video/mp4" = pair "vlc-focus" vlcDesktopItem;
       "video/webm" = pair "vlc-focus" vlcDesktopItem;
@@ -393,6 +395,7 @@ in
       "application/vnd.sqlite3" = sqlitebrowser;
       "application/xml" = pair "org.xfce.mousepad" mousepad;
       "text/x-tex" = gummi;
+      "text/x-typst" = pair "codium" vscodium;
     } // editorEntry;
   };
 

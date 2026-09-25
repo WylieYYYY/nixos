@@ -24,7 +24,6 @@ let
       "redhat.telemetry.enabled" = false;
       "security.workspace.trust.enabled" = false;
       "terminal.integrated.defaultLocation" = "editor";
-      "terminal.integrated.sendKeybindingsToShell" = true;
       "typescript.validate.enable" = false;
       "window.customTitleBarVisibility" = "never";
       "window.titleBarStyle" = "native";
@@ -47,6 +46,7 @@ in
           arrterian.nix-env-selector
           editorconfig.editorconfig
           ms-azuretools.vscode-containers
+          myriad-dreamin.tinymist
         ] ++ value.extensions;
       }
     ) ({

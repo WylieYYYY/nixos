@@ -39,10 +39,13 @@ let
       browser = "Directory for persisting extensions.json, extension-settings.json.";
       kdbx = "Default Keepass file for password managers' quick access.";
       piptube = "PiPTube JAR file.";
-      syncthing = "Directory to be shared to all devices provided.";
     }) // {
       inherit other;
-
+      syncthing = lib.mkOption {
+        description = "Syncthing folder settings.";
+        type = lib.types.attrsOf lib.types.anything;
+        default = { };
+      };
       wallpapers = lib.mkOption {
         description = "Wallpaper image files.";
         type = lib.types.listOf lib.types.path;

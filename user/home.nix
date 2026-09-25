@@ -53,10 +53,7 @@
       devices = lib.mkMerge (lib.mapAttrsToList (name: value:
         { "${name}".id = value; }
       ) config.customization.syncthingIds);
-      folders.sync = {
-        path = config.customization.persistence.syncthing;
-        devices = builtins.attrNames config.customization.syncthingIds;
-      };
+      folders = config.customization.persistence.syncthing;
     };
   };
 

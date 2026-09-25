@@ -20,7 +20,7 @@
   # Enables module for CUDA compute.
   boot.kernelModules = [ "nvidia_uvm" ];
 
-  services.xserver.videoDrivers = [ "modesetting" "intel" "nvidia" ];
+  services.xserver.videoDrivers = [ "modesetting" "nvidia" ];
   services.xserver.dpi = 96;
 
   hardware.graphics = {
@@ -39,8 +39,8 @@
       enable = true;
       enableOffloadCmd = true;
     };
-    intelBusId = "PCI:0:2:0";
-    nvidiaBusId = "PCI:1:0:0";
+    intelBusId = "PCI:0@0:2:0";
+    nvidiaBusId = "PCI:1@0:0:0";
   };
 
   hardware.opentabletdriver.enable = true;
