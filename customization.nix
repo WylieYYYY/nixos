@@ -15,14 +15,29 @@ let
     bareSubmodule = true;
   };
 
+  isolatedEntryModule = lib.types.submodule {
+    options = {
+      user = lib.mkOption {
+        type = lib.types.str;
+        description = "Login name of the isolated user.";
+      };
+      entryName = lib.mkOption {
+        type = lib.types.str;
+        description = "Display name of the entry in application menus.";
+      };
+      command = lib.mkOption {
+        type = lib.types.str;
+        description = "Command to be executed by the isolated user.";
+      };
+    };
+  };
+
   isolatedModule = lib.types.submodule {
     options = {
       entries = lib.mkOption {
-        type = with lib.types; functionTo (attrsOf (attrsOf str));
-        default = lib.const { };
-        description = ''
-          Function yielding a nested attribute set of user names to isolated item names to shell script strings.
-        '';
+        type = with lib.types; functionTo (listOf isolatedEntryModule);
+        default = lib.const [ ];
+        description = "Function yielding a list of isolated entries.";
       };
       nftOutputRules = lib.mkOption {
         type = lib.types.lines;

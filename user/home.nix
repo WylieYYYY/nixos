@@ -63,7 +63,7 @@
     enable = true;
     profiles = config.customization.autorandrProfiles { inherit lib pkgs; };
     hooks.postswitch = {
-      "refresh-otd-screens" = "${lib.getExe' pkgs.systemd "systemctl"} restart --user opentabletdriver.service";
+      "refresh-otd-screens" = "${lib.getExe' pkgs.systemd "systemctl"} restart --user opentabletdriver.service &";
       "change-brightness" = "${lib.getExe pkgs.brightnessctl} set 20%";
       "change-warmth" = "${lib.getExe pkgs.redshift} -x && ${lib.getExe pkgs.redshift} -O 4000";
     } // (lib.optionalAttrs (config.customization.windowManager == "awesome") {

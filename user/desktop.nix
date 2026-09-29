@@ -52,8 +52,8 @@ let
     # generates isolated application entries to forward calls to specific users.
     isolatedEntries = let
       userForward = userArgs: pkgs.callPackage ./../modules/system/userForward.nix userArgs;
-    in lib.mapAttrsToList (name: value:
-      entry value.name (userForward { user = name; command = value.value; })
+    in builtins.map (isolatedEntry:
+      entry isolatedEntry.entryName (userForward { inherit (isolatedEntry) user command; })
     ) (config.customization.global.isolated.entries { inherit lib pkgs; });
     editorEntry = lib.optional (config.customization.codeEditor != null) ({
       pulsar = entry "Pulsar Edit" (lib.getExe' pkgs.pulsar "pulsar");

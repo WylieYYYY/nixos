@@ -35,7 +35,7 @@
 
     patches = [
       (pkgs.fetchpatch {
-        url = "https://github.com/nix-community/impermanence/pull/289.patch";
+        url = "https://github.com/nix-community/impermanence/commit/a8f1e400cd87605d55f7610405ccb54a53339583.patch";
         sha256 = "jVP7d++wSI9Dble52OnNoICRVJ2DCL1EQxB3q1QBvKQ=";
       })
     ];

@@ -20,8 +20,10 @@
   # Enables module for CUDA compute.
   boot.kernelModules = [ "nvidia_uvm" ];
 
-  services.xserver.videoDrivers = [ "modesetting" "nvidia" ];
-  services.xserver.dpi = 96;
+  services.xserver = {
+    videoDrivers = [ "modesetting" "nvidia" ];
+    dpi = 96;
+  };
 
   hardware.graphics = {
     enable = true;

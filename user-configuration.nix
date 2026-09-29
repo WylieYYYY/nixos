@@ -4,7 +4,9 @@ args@{ home-manager-repo, impermanence-repo, config, lib, pkgs, ... }:
 
 let
   mainUsernames = builtins.attrNames config.customization.users;
-  isolatedUsernames = builtins.attrNames (config.customization.global.isolated.entries { inherit lib pkgs; });
+  isolatedUsernames = builtins.map (isolatedEntry:
+    isolatedEntry.user
+  ) (config.customization.global.isolated.entries { inherit lib pkgs; });
 in
 
 {
