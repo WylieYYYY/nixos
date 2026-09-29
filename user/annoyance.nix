@@ -36,7 +36,7 @@ in
           prop = {
             "@oor:name" = "ooSetupLastVersion";
             "@oor:op" = "fuse";
-            value."text()" = lib.versions.majorMinor pkgs.libreoffice-still.version;
+            value."text()" = lib.versions.majorMinor pkgs.libreoffice-stable.version;
           };
         })
         (lib.nameValuePair "item" {

@@ -11,6 +11,7 @@ let
     userSettings = {
       "diffEditor.ignoreTrimWhitespace" = false;
       "editor.bracketPairColorization.enabled" = false;
+      "editor.fontFamily" = "'Fira Code'";
       "editor.fontLigatures" = true;
       "editor.formatOnSave" = true;
       "editor.rulers" = [ 80 100 ];

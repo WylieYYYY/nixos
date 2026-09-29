@@ -82,9 +82,12 @@ in
 
   programs.rofi = {
     enable = true;
-    location = "bottom-left";
     theme = "Arc-Dark";
-    extraConfig.modes = "filebrowser,window,open application:${lib.getExe openApplicationMenu}";
+
+    settings = {
+      location = 7;
+      modes = "filebrowser,window,open application:${lib.getExe openApplicationMenu}";
+    };
   };
 
 }

@@ -1,11 +1,11 @@
 diff --git a/modules/programs/vscode/mkVscodeModule.nix b/modules/programs/vscode/mkVscodeModule.nix
-index 51f617594..1255a589e 100644
+index 6342486b1d..2e503c4174 100644
 --- a/modules/programs/vscode/mkVscodeModule.nix
 +++ b/modules/programs/vscode/mkVscodeModule.nix
-@@ -99,6 +99,12 @@ let
-
-   profileType = types.submodule {
+@@ -133,6 +133,12 @@ let
      options = {
+       mutableUserSettings = lib.mkEnableOption "mutable user settings for ${name}";
+ 
 +      folders = mkOption {
 +        type = types.listOf types.str;
 +        default = [ ];
@@ -15,23 +15,23 @@ index 51f617594..1255a589e 100644
        userSettings = mkOption {
          type = types.either types.path jsonFormat.type;
          default = { };
-@@ -351,6 +357,9 @@ in
-     home.activation = {
-       "${lib.last modulePath}Profiles" = lib.hm.dag.entryAfter [ "writeBoundary" ] (
-         let
-+          profileFoldersJSON = builtins.toJSON (lib.foldlAttrs (acc: name: value:
-+            acc // (lib.genAttrs value.folders (lib.const name))
-+          ) { } allProfilesExceptDefault);
-           modifyGlobalStorage = pkgs.writeShellScript "${lib.last modulePath}-global-storage-modify" ''
-             PATH=${lib.makeBinPath [ pkgs.jq ]}''${PATH:+:}$PATH
-             file="${userDir}/globalStorage/storage.json"
-@@ -376,7 +385,8 @@ in
-
-             if [ "$file_write" != "" ]; then
-               userDataProfiles=$(jq ".userDataProfiles += $(echo $file_write | jq -R 'split("...") | map({ name: ., location: . })')" "$file")
--              echo $userDataProfiles > "$file"
-+              withAddedFolders=$(echo $userDataProfiles | jq --argjson profile_folders ${lib.escapeShellArg profileFoldersJSON} '.profileAssociations.workspaces += $profile_folders')
-+              echo $withAddedFolders > "$file"
-             fi
-           '';
-         in
+@@ -382,6 +388,9 @@ in
+       activation = {
+         "${lib.last modulePath}Profiles" = lib.hm.dag.entryAfter [ "writeBoundary" ] (
+           let
++            profileFoldersJSON = builtins.toJSON (lib.foldlAttrs (acc: name: value:
++              acc // (lib.genAttrs value.folders (lib.const name))
++            ) { } allProfilesExceptDefault);
+             modifyGlobalStorage = pkgs.writeShellScript "${lib.last modulePath}-global-storage-modify" ''
+               ${config.lib.bash.initHomeManagerLib}
+               PATH=${lib.makeBinPath [ pkgs.jq ]}''${PATH:+:}$PATH
+@@ -408,7 +417,8 @@ in
+ 
+               if [ "$file_write" != "" ]; then
+                 userDataProfiles=$(jq ".userDataProfiles += $(echo $file_write | jq -R 'split("...") | map({ name: ., location: . })')" "$file")
+-                echo $userDataProfiles > "$file"
++                withAddedFolders=$(echo $userDataProfiles | jq --argjson profile_folders ${lib.escapeShellArg profileFoldersJSON} '.profileAssociations.workspaces += $profile_folders')
++                echo $withAddedFolders > "$file"
+               fi
+ 
+               # Create globalStorage for profiles, if it doesn't exist.

@@ -80,6 +80,8 @@ in
     randomEncryption.enable = true;
   }];
 
+  programs.fuse.enable = true;
+
   services.udisks2 = {
     enable = true;
     mountOnMedia = true;

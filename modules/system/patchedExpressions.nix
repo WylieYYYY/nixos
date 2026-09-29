@@ -4,7 +4,7 @@
   # - Adds profile folders configuation in VSCodium.
   home-manager = { pkgs, fetchFromGitHub, ... }: pkgs.srcOnly rec {
     pname = "home-manager-patched";
-    version = "b179bde238977f7d4454fc770b1a727eaf55111c";
+    version = "475da2fb56cd614867ca5609822d0423463df245";
 
     stdenv = pkgs.stdenvNoCC;
 
@@ -12,7 +12,7 @@
       owner = "nix-community";
       repo = "home-manager";
       rev = version;
-      sha256 = "RUkMrREjKDQrA+dA9+xZviGAxM5W1aVdyOr/bSYpHrE=";
+      sha256 = "GMsuhRbsixRg99kZt8tELXirgzTHQw5YYjYPiJDjjvE=";
     };
 
     patches = [ ./../../patches/home-manager-vscode-profile-folders.patch ];
@@ -22,7 +22,7 @@
   # - Adds `WantedBy` option for home targets.
   impermanence = { pkgs, fetchFromGitHub, ... }: pkgs.srcOnly rec {
     pname = "impermanence-patched";
-    version = "7b1d382faf603b6d264f58627330f9faa5cba149";
+    version = "fa627f4c8b8e92f58f58a73d99ee4e1304e64eb2";
 
     stdenv = pkgs.stdenvNoCC;
 
@@ -30,7 +30,7 @@
       owner = "nix-community";
       repo = "impermanence";
       rev = version;
-      sha256 = "03+JxvzmfwRu+5JafM0DLbxgHttOQZkUtDWBmeUkN8Y=";
+      sha256 = "s0TeXWG5Ci75Y/Hzon0Z7NrN/fG773Rc54/z6oPFszQ=";
     };
 
     patches = [
@@ -44,7 +44,7 @@
   # Patched NUR expressions from Rycee.
   nur-rycee = { pkgs, fetchFromGitLab, ... }: pkgs.srcOnly rec {
     pname = "nur-rycee-patched";
-    version = "2554c0e25259c6ab3e71dac5177f8d38f76a6e1c";
+    version = "04184c23a68bba6004113ae0a0cf54b98c9e9b4e";
 
     stdenv = pkgs.stdenvNoCC;
 
@@ -52,7 +52,7 @@
       owner = "rycee";
       repo = "nur-expressions";
       rev = version;
-      sha256 = "xFu9deElkBd81tRYo2yRSZQ40LDXMnVd/gO1/uELxhI=";
+      sha256 = "RA7RHfP8ja3IXoPZqt4MI8MBY8jnkEMvN1SLZszp/nc=";
     };
 
     patches = [ /* Patch no longer necessary. */ ];

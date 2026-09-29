@@ -98,7 +98,7 @@ let
   ] ++ [
     (entry "Work" ([
       (entry "Gummi" (lib.getExe' gummi "gummi"))
-      (entry "LibreOffice" (lib.getExe' libreoffice-still "libreoffice"))
+      (entry "LibreOffice" (lib.getExe' libreoffice-stable "libreoffice"))
     ] ++ editorEntry ++ [
       (entry "Xournal++" (lib.getExe' xournalpp "xournalpp"))
       (entry "Zeal" (lib.getExe zeal))
@@ -161,10 +161,10 @@ let
   maximizedWmClasses = [
     "Com.github.xournalpp.xournalpp"
     "librewolf"
-    "Net.sourceforge.liferea"
+    "net.sourceforge.liferea"
     "Pcmanfm"
     "Pulsar"
-    "VSCodium"
+    "codium"
   ] ++ (builtins.map (name: "FFPWA-${name}") (builtins.attrNames config.customization.pwaProfiles));
 in
 
@@ -205,17 +205,11 @@ in
       patches = (old.patches or [ ]) ++ [ ./../patches/feh-scaling.patch ];
     });
     gummi = let
-      texlivePackages = pkgs: builtins.listToAttrs (lib.imap0
-        (index: lib.nameValuePair (builtins.toString index))
-        (config.customization.gummiTexlivePackages pkgs.texlive)
-      );
+      texlivePackages = prev.texliveSmall.withPackages config.customization.gummiTexlivePackages;
     in prev.symlinkJoin {
       name = "gummi";
-      paths = with prev; [ gummi (texlive.combine (texlivePackages prev)) ];
+      paths = with prev; [ gummi texlivePackages ];
     };
-    papirus-icon-theme = prev.papirus-icon-theme.overrideAttrs (old: {
-      patches = (old.patches or [ ]) ++ [ ./../patches/icons-blueman.patch ];
-    });
   })];
 
   # Allows some unfree packages for isolation.
@@ -374,7 +368,7 @@ in
     in with pkgs; {
       "application/pdf" = config.programs.librewolf.finalPackage;
       "application/vnd.appimage" = appimage-run;
-      "application/vnd.oasis.opendocument.spreadsheet" = pair "calc" libreoffice-still;
+      "application/vnd.oasis.opendocument.spreadsheet" = pair "calc" libreoffice-stable;
       "application/x-extension-cts" = treesheets;
       "application/x-extension-kdbx" = keepassxc;
       "application/x-extension-xopp" = xournalpp;
